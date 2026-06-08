@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Academy - IT және Бағдарламалау мектебі</title>
+    <!-- Tailwind CSS және FontAwesome иконкалары -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Артқы фонның градиенті */
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        /* Glassmorphism эффектісі */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Скроллбарды әдемілеу */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        /* Беттердің ауысу анимациясы */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🏠 НАВИГАЦИЯ (HEADER) -->
+    <header class="glass-nav fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Логотип -->
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 tracking-wider">IT Academy</span>
+            </div>
+
+            <!-- Смартфонға арналған меню батырмасы -->
+            <button id="menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+
+            <!-- Компьютерге арналған навигациялық сілтемелер -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#" onclick="navigateTo('home')" class="nav-link text-blue-400 font-medium transition-colors duration-300">Басты бет</a>
+                <a href="#" onclick="navigateTo('courses')" class="nav-link text-gray-300 hover:text-white font-medium transition-colors duration-300">Курстар</a>
+                <a href="#" onclick="navigateTo('blog')" class="nav-link text-gray-300 hover:text-white font-medium transition-colors duration-300">Блог</a>
+                <a href="#" onclick="navigateTo('practice')" class="nav-link text-gray-300 hover:text-white font-medium transition-colors duration-300">Практика</a>
+                <a href="#" onclick="navigateTo('contact')" class="nav-link text-gray-300 hover:text-white font-medium transition-colors duration-300">Контакт</a>
+            </nav>
+
+            <!-- Профиль / Кіру батырмасы -->
+            <div class="hidden md:flex items-center space-x-4">
+                <span id="user-display" class="text-sm text-gray-400 hidden"></span>
+                <button id="auth-nav-btn" onclick="navigateTo('auth')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 font-medium shadow-md shadow-indigo-600/20 transition-all duration-300 hover:scale-105">
+                    Кіру / Тіркелу
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильдік меню (жасырын) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-gray-800 px-4 pt-2 pb-4 space-y-3 shadow-xl">
+            <a href="#" onclick="navigateTo('home')" class="block text-gray-300 py-2 px-3 rounded-lg hover:bg-white/5">Басты бет</a>
+            <a href="#" onclick="navigateTo('courses')" class="block text-gray-300 py-2 px-3 rounded-lg hover:bg-white/5">Курстар</a>
+            <a href="#" onclick="navigateTo('blog')" class="block text-gray-300 py-2 px-3 rounded-lg hover:bg-white/5">Блог</a>
+            <a href="#" onclick="navigateTo('practice')" class="block text-gray-300 py-2 px-3 rounded-lg hover:bg-white/5">Практика</a>
+            <a href="#" onclick="navigateTo('contact')" class="block text-gray-300 py-2 px-3 rounded-lg hover:bg-white/5">Контакт</a>
+            <div class="pt-2 border-t border-gray-800 flex flex-col space-y-2">
+                <span id="user-display-mobile" class="text-sm text-gray-400 px-3 hidden"></span>
+                <button id="auth-nav-btn-mobile" onclick="navigateTo('auth')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-center font-medium">Кіру / Тіркелу</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🌐 НЕГІЗГІ СЕКЦИЯЛАР -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
+
+        <!-- ================= 1. БАСТЫ БЕТ ================= -->
+        <section id="home" class="page-section active space-y-24">
+            <!-- Hero Section -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center space-x-2 py-1 px-3 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-sm">
+                        <i class="fas fa-sparkles"></i> <span>Болашақ IT мамандар</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        IT және программалауды <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">оңай үйрен!</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg max-w-xl mx-auto md:mx-0">
+                        HTML, CSS, JavaScript және Python сабақтарын нөлден бастап кәсіби деңгейге дейін заманауи платформада меңгеріңіз.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 pt-2">
+                        <button onclick="navigateTo('courses')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 transition-all transform hover:-translate-y-1">
+                            Бастау <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </button>
+                        <button onclick="navigateTo('practice')" class="px-8 py-4 rounded-xl glass-card border border-white/10 hover:bg-white/5 font-semibold transition-all transform hover:-translate-y-1">
+                            Тест тапсыру
+                        </button>
+                    </div>
+                </div>
+                <!-- Декоративті Glassmorphism Терезе -->
+                <div class="relative flex justify-center">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-purple-600 rounded-full filter blur-[80px] opacity-30 animate-pulse"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-600 rounded-full filter blur-[80px] opacity-30 animate-pulse"></div>
+                    <div class="glass-card w-full max-w-md rounded-2xl p-6 relative z-10 border border-white/10">
+                        <div class="flex items-center space-x-2 mb-4 border-b border-white/10 pb-3">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="text-xs text-gray-500 ml-2 font-mono">main.js</span>
+                        </div>
+                        <pre class="text-sm font-mono text-emerald-400 overflow-x-auto"><code><span class="text-purple-400">const</span> <span class="text-blue-400">student</span> = {
+    name: <span class="text-amber-300">"Сіз"</span>,
+    skills: [<span class="text-amber-300">"HTML"</span>, <span class="text-amber-300">"CSS"</span>, <span class="text-amber-300">"JS"</span>],
+    level: <span class="text-amber-300">"Junior+"</span>
+};
+
+<span class="text-purple-400">function</span> <span class="text-blue-400">upgradeSkill</span>() {
+    <span class="text-purple-400">return</span> <span class="text-amber-300">"🔥 Керемет нәтиже!"</span>;
+}
+console.log(upgradeSkill());</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Платформа туралы ақпарат -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card p-6 rounded-2xl border border-white/5 hover:border-blue-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Сапалы теория</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Бағдарламалауды үйренуде ең маңыздысы — тәжірибе, себебі тек тұрақты код жазу арқылы ғана нақты дағды қалыптасады. HTML сайттың құрылымын жасайды, CSS оның сыртқы көрінісін безендіреді, ал JavaScript сайтқа логика мен интерактив қосады. Теорияны көп оқып, бірақ код жазбаса, нәтиже болмайды, сондықтан кішкентай жобалар жасап, қателесіп үйрену — дамудың ең тиімді жолы.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Интерактивті код</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">“Try it yourself” құралы — бұл веб-сайт ішінде HTML, CSS немесе JavaScript кодын жазып, нәтижесін бірден сол жерде көріп тексеруге мүмкіндік беретін интерактивті орта. Ол көбіне оқыту платформаларында қолданылады, себебі қолданушы кодты тәжірибе арқылы үйреніп, өзгерістердің қалай жұмыс істейтінін бірден көре алады.</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border border-white/5 hover:border-pink-500/30 transition-all duration-300 group sm:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Quiz және Тесттер</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Өз біліміңізді тексеріп, қателеріңізді анықтап, олармен жұмыс істеуге мүмкіндік беретін автоматты тестілеу жүйесі — бұл тапсырмаларды орындағаннан кейін нәтижені автоматты түрде тексеріп, дұрыс немесе қате екенін көрсететін құрал. Ол оқу процесін тиімді етіп, қолданушыға өз деңгейін бағалауға және әлсіз тұстарын жақсартуға көмектеседі.</p>
+                </div>
+            </div>
+
+            <!-- Танымал курстар preview -->
+            <div class="space-y-8">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight">Танымал курстар</h2>
+                        <p class="text-gray-400 text-sm mt-1">Қазіргі таңда сұранысқа ие бағыттар</p>
+                    </div>
+                    <button onclick="navigateTo('courses')" class="text-indigo-400 hover:text-indigo-300 text-sm font-medium flex items-center space-x-1">
+                        <span>Барлығын көру</span> <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" id="popular-courses-container">
+                    <!-- JS арқылы жүктеледі -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 2. КУРСТАР БӨЛІМІ ================= -->
+        <section id="courses" class="page-section space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Білім беру бағдарламалары</h2>
+                <p class="text-gray-400">Өзіңізге ыңғайлы бағытты таңдап, қазірден бастап білім алыңыз.</p>
+            </div>
+
+            <!-- Курстар тізімі -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6" id="all-courses-container">
+                <!-- Карточкалар JS арқылы салынады -->
+            </div>
+
+            <!-- Курстың ішкі сабақ көру терезесі -->
+            <div id="course-details-area" class="hidden glass-card rounded-2xl p-6 lg:p-8 border border-indigo-500/20 mt-12 space-y-8">
+                <!-- Контент динамикалы түрде өзгереді -->
+            </div>
+        </section>
+
+
+        <!-- ================= 3. БЛОГ БӨЛІМІ ================= -->
+        <section id="blog" class="page-section space-y-12">
+            <div class="border-b border-white/10 pb-6">
+                <h2 class="text-3xl font-bold tracking-tight">IT Блог & Пайдалы кеңестер</h2>
+                <p class="text-gray-400 mt-1">Жаңа технологиялар, бағдарламалау әлеміндегі трендтер мен мақалалар.</p>
+            </div>
+
+            <!-- Блог мақалаларының контейнері -->
+            <div id="blog-list-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Мақалалар JS арқылы динамикалық түрде салынады -->
+            </div>
+
+            <!-- 📖 ТОЛЫҚ ОҚУ ТЕРЕЗЕСІ (БЛОГ КОНТЕНТІ) -->
+            <div id="blog-single-container" class="hidden glass-card rounded-3xl p-6 md:p-10 border border-purple-500/30 max-w-4xl mx-auto space-y-6">
+                <!-- Мақала мазмұны осында ашылады -->
+            </div>
+        </section>
+
+
+        <!-- ================= 4. ПРАКТИКА / ТАПСЫРМАЛАР ================= -->
+        <section id="practice" class="page-section space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <h2 class="text-3xl font-bold">Білімді тексеру (Quiz жүйесі)</h2>
+                <p class="text-gray-400">Сұрақтарға жауап беріп, өз деңгейіңізді бірден анықтаңыз.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto glass-card rounded-2xl p-6 md:p-8 border border-white/10 relative">
+                <!-- Прогресс көрсеткіші -->
+                <div class="w-full bg-white/10 h-2 rounded-full mb-6 overflow-hidden">
+                    <div id="quiz-progress" class="bg-gradient-to-r from-blue-500 to-purple-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Сұрақ мазмұны -->
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Сұрақ мәтіні JS арқылы шығады -->
+                </div>
+
+                <!-- Нәтиже көрсету аймағы -->
+                <div id="quiz-result" class="hidden text-center space-y-6 py-6">
+                    <div class="w-20 h-20 bg-indigo-500/10 rounded-full flex items-center justify-center text-indigo-400 text-4xl mx-auto">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Тест аяқталды!</h3>
+                    <p id="quiz-score-text" class="text-xl text-gray-300"></p>
+                    <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 font-semibold transition-all">
+                        Қайтадан тапсыру
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= 5. LOGIN / REGISTER ================= -->
+        <section id="auth" class="page-section">
+            <div class="max-w-md mx-auto glass-card rounded-2xl p-8 border border-white/10 space-y-6">
+                <div class="flex border-b border-white/10 pb-4 text-center text-lg font-semibold">
+                    <button id="tab-login" onclick="toggleAuthTab('login')" class="w-1/2 text-blue-400 border-b-2 border-blue-500 pb-2 transition-all">Кіру</button>
+                    <button id="tab-register" onclick="toggleAuthTab('register')" class="w-1/2 text-gray-400 pb-2 transition-all">Тіркелу</button>
+                </div>
+
+                <div id="auth-message" class="hidden text-center p-3 rounded-xl text-sm font-medium"></div>
+
+                <!-- Кіру Формасы -->
+                <form id="login-form" onsubmit="handleAuth(event, 'login')" class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-sm text-gray-400">Email мекенжайы</label>
+                        <input type="email" id="login-email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="example@mail.com">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm text-gray-400">Құпия сөз</label>
+                        <input type="password" id="login-password" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 transition-all">Кіру</button>
+                </form>
+
+                <!-- Тіркелу Формасы -->
+                <form id="register-form" onsubmit="handleAuth(event, 'register')" class="space-y-4 hidden">
+                    <div class="space-y-1">
+                        <label class="text-sm text-gray-400">Атыңыз</label>
+                        <input type="text" id="reg-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors" placeholder="Алихан">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm text-gray-400">Email мекенжайы</label>
+                        <input type="email" id="reg-email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors" placeholder="example@mail.com">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm text-gray-400">Құпия сөз құрастырыңыз</label>
+                        <input type="password" id="reg-password" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 transition-colors" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600 font-semibold shadow-lg shadow-purple-500/20 hover:opacity-90 transition-all">Тіркелуді аяқтау</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ================= 6. КОНТАКТ БЕТІ ================= -->
+        <section id="contact" class="page-section">
+            <div class="grid md:grid-cols-5 gap-8 items-start">
+                <div class="md:col-span-2 space-y-6">
+                    <h2 class="text-3xl font-bold tracking-tight">Бізбен байланыс</h2>
+                    <p class="text-gray-400">Сұрақтарыңыз немесе ұсыныстарыңыз болса, форманы толтырыңыз.</p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400"><i class="fas fa-envelope"></i></div>
+                            <div><p class="text-xs text-gray-500">Электронды пошта</p><p class="text-sm font-medium">support@eduspace.kz</p></div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400"><i class="fas fa-phone"></i></div>
+                            <div><p class="text-xs text-gray-500">Телефон</p><p class="text-sm font-medium">+7 (777) 123-4567</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 glass-card rounded-2xl p-6 md:p-8 border border-white/10">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-sm text-gray-400">Аты-жөніңіз</label>
+                                <input type="text" id="contact-name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="Абылай">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-sm text-gray-400">Email</label>
+                                <input type="email" id="contact-email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors" placeholder="example@mail.com">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-sm text-gray-400">Хабарлама</label>
+                            <textarea id="contact-msg" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors resize-none" placeholder="Сұрағыңызды осында жазыңыз..."></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 font-semibold shadow-lg shadow-blue-500/20 hover:opacity-90 transition-all flex items-center justify-center space-x-2">
+                            <span>Хабарламаны жіберу</span> <i class="fas fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 📋 ФУТЕР -->
+    <footer class="border-t border-white/5 bg-slate-950/40 py-8 mt-auto text-center text-sm text-gray-500">
+        <p>&copy; 2026 IT Academy 🚀 Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <!-- ================= 🛠️ JAVASCRIPT ЛОГИКАСЫ ================= -->
+    <script>
+        // 1. КУРСТАР ДЕРЕКТЕРІ
+            
+        const coursesData = [
+            {
+                id: 'delphi',
+                title: 'Delphi (Толық курс)',
+                desc: 'Ең алдымен Windows үшін жұмыс үстелі қосымшаларын, сондай-ақ мобильді және кейде серверлік қосымшаларды жасауға арналған.',
+                icon: 'fas fa-code text-blue-400',
+                difficulty: 'Жоғары',
+                lessonTitle: '1-сабақ: Тэгтермен жұмыс және Flexbox',
+                explanation: `
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-white mb-2">1. Delphi бағдарламалау ортасының интерфейс құрылымы</h4>
+                        <p class="text-gray-300 leading-relaxed text-sm mb-3">Delphi-мен жұмысты бастамас бұрын оның негізгі терезелерін ажырата білу керек. Интерфейс бірнеше маңызды блоктан тұрады:</p>
+                        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1">
+                            <li><strong class="text-blue-400">Main Form (Басты форма):</strong> Болашақ бағдарламаның терезесі, компоненттер орналасатын негізгі аймақ.</li>
+                            <li><strong class="text-blue-400">Tool Palette (Компоненттер палитрасы):</strong> Бағдарламаға қосуға болатын батырмалар, мәтіндік өрістер, кестелер жиынтығы.</li>
+                            <li><strong class="text-blue-400">Object Inspector (Объектілер инспекторы):</strong> Таңдалған компоненттің қасиеттерін (Properties) және оқиғаларын (Events) өзгертуге арналған терезе.</li>
+                            <li><strong class="text-blue-400">Structure View (Құрылым аймағы):</strong> Формадағы компоненттердің иерархиясын (бір-біріне бағыныштылығын) көрсетеді.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-white mb-2">2. VCL компоненттерінің жұмыс істеу принципі</h4>
+                        <p class="text-gray-300 leading-relaxed text-sm mb-2"><span class="font-semibold text-pink-400">VCL (Visual Component Library)</span> — бұл Delphi-дің көрнекі компоненттер кітапханасы.</p>
+                        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1">
+                            <li><strong class="text-pink-400">Оқиғаға негізделген бағдарламалау (Event-driven):</strong> Компоненттер жай ғана сурет емес. Мысалы, батырманы (TButton) басқан кезде (OnClick оқиғасы) белгілі бір код орындалады.</li>
+                            <li><strong class="text-pink-400">Қасиеттер (Properties):</strong> Әр компоненттің сырт келбеті мен мінез-құлқын анықтайтын параметрлері болады (мысалы, Width — ені, Height — биіктігі, Caption — мәтіні).</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-white mb-2">3. FlowPanel арқылы элементтерді орналастыру</h4>
+                        <p class="text-gray-300 leading-relaxed text-sm mb-3">Дәстүрлі тәсілде компоненттерді формаға бекітілген координаттармен (X, Y) қояды. Бұл терезені үлкейткенде немесе кішірейткенде ыңғайсыздық тудырады. TFlowPanel компоненті бұл мәселені шешеді:</p>
+                        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1">
+                            <li><strong class="text-yellow-400">Автоматты реттеу:</strong> Текшелерді бір қатарға тізіп қойғандай, компоненттерді өздігінен ретімен орналастырады.</li>
+                            <li><strong class="text-yellow-400">Желден түсу:</strong> Егер компонент форманың шетіне тіреліп, сыймай қалса, ол автоматты түрде келесі жолға ауысады.</li>
+                            <li><strong class="text-yellow-400">Бағыты (FlowDirection):</strong> Элементтерді солдан оңға, оңнан солға, жоғарыдан төмен қарай тізуге мүмкіндік береді.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-6">
+                        <h4 class="text-lg font-bold text-white mb-3">4. FlowPanel және Веб-дизайндағы Flexbox салыстыруы</h4>
+                        <p class="text-gray-300 leading-relaxed text-sm mb-3">Оқушыларға FlowPanel-ді түсіндірудің ең тиімді жолы — оны веб-бағдарламалаудағы Flexbox (Flexible Box) технологиясымен салыстыру.</p>
+                        
+                        <div class="overflow-x-auto rounded-lg border border-slate-700/60">
+                            <table class="min-w-full text-sm text-left text-gray-300">
+                                <thead class="bg-slate-800 text-xs uppercase text-white">
+                                    <tr>
+                                        <th class="py-2 px-4 border-b border-slate-700">Мүмкіндік / Ұғым</th>
+                                        <th class="py-2 px-4 border-b border-slate-700">Delphi TFlowPanel</th>
+                                        <th class="py-2 px-4 border-b border-slate-700">Веб-дизайн Flexbox (CSS)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-700/50 bg-slate-800/20">
+                                    <tr>
+                                        <td class="py-2 px-4 font-medium text-white">Негізгі мақсаты</td>
+                                        <td class="py-2 px-4">Компоненттерді терезе өлшеміне қарай икемді орналастыру.</td>
+                                        <td class="py-2 px-4">Веб-беттегі блоктарды экран өлшеміне қарай реттеу.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-4 font-medium text-white">Элементтерді тасымалдау</td>
+                                        <td class="py-2 px-4">AutoWrap = True болса келесі жолға өтеді.</td>
+                                        <td class="py-2 px-4">flex-wrap: wrap; қасиеті қолданылады.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-4 font-medium text-white">Тізілу бағыты</td>
+                                        <td class="py-2 px-4">FlowDirection қасиеті.</td>
+                                        <td class="py-2 px-4">flex-direction қасиеті.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-4 font-medium text-white">Қолданылуы</td>
+                                        <td class="py-2 px-4">Жұмыс үстеліне (Desktop) арналған бағдарламаларда.</td>
+                                        <td class="py-2 px-4">Веб-сайттар мен мобильді қосымшаларда.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-950/40 border border-blue-800/60 rounded-lg p-4 mt-4">
+                        <p class="text-sm text-blue-300 leading-relaxed">
+                            <span class="font-bold text-yellow-400">💡 Сабаққа ұсыныс:</span> Оқушыларға тәжірибелік тапсырма ретінде TFlowPanel ішіне 5-6 батырма салып, терезені тышқанмен созып, кішірейтіп көруді тапсырыңыз. Сонда олар компоненттердің қалай "ағып" келесі жолға түсетінін өз көздерімен көріп түсінеді.
+                        </p>
+                    </div>
+                `,
+                codeExample: `procedure TForm1.FormCreate(Sender: TObject);
+                var
+                Panel: TFlowPanel;
+                Btn1, Btn2: TButton;
+                begin
+                Panel := TFlowPanel.Create(Self);
+                Panel.Parent := Self;
+                Panel.Align := alClient;   // толық экранды алады
+                Panel.FlowStyle := fsLeftRightTopBottom; // Flexbox сияқты ағын
+
+                Btn1 := TButton.Create(Self);
+                Btn1.Parent := Panel;
+                Btn1.Caption := 'Бірінші блок';
+
+                Btn2 := TButton.Create(Self);
+                Btn2.Parent := Panel;
+                Btn2.Caption := 'Екінші блок';
+                end;`
+            },
+            {
+                id: 'html-css',
+                title: 'HTML & CSS (Бастауыш)',
+                desc: 'Веб-сайттардың негізін қалау, макет жасау және стиль беру құралдары.',
+                icon: 'fab fa-html5 text-orange-400',
+                difficulty: 'Жеңіл',
+                lessonTitle: '1-сабақ: Тэгтермен жұмыс және Flexbox',
+                explanation: `
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+                        <span class="text-orange-400 mr-2"><i class="fab fa-html5"></i></span> 
+                        1. HTML — Веб-парақшаның қаңқасы
+                        </h4>
+                        <p class="text-gray-300 leading-relaxed text-sm">
+                            <span class="text-orange-400 font-semibold">HTML тегтері</span> веб-парақшаның негізгі қаңқасын құрайды, яғни сайттағы барлық құрылым — мәтін, сурет, батырма және басқа элементтердің орналасуы осы HTML арқылы анықталады. 
+                            HTML құжаттың семантикасын да белгілейді: тақырыптар, абзацтар, сілтемелер және бөлімдер нақты тегтер арқылы сипатталады, бұл браузерге ақпаратты дұрыс түсінуге мүмкіндік береді.
+                            </p>
+                            </div>
+                            <div class="mb-6">
+                                <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+                                    <span class="text-blue-400 mr-2"><i class="fab fa-css3-alt"></i></span> 
+                                    2. CSS — Сыртқы көрініс пен дизайн
+                                    </h4>
+                                    <p class="text-gray-300 leading-relaxed text-sm">
+                                        Ал <span class="text-blue-400 font-semibold">CSS</span> арқылы сол құрылымның сыртқы көрінісі безендіріледі: түстер, өлшемдер, арақашықтықтар және жалпы дизайн басқарылады. 
+                                        CSS веб-бетті визуалды жағынан тартымды етіп қана қоймай, әртүрлі экран өлшемдеріне бейімделуін (responsive) қамтамасыз етеді. 
+                                        Сонымен қатар, анимациялар, көлеңкелер және <span class="text-blue-300 font-medium">hover эффектілері</span> сияқты интерактивті мүмкіндіктерді қосуға болады.
+                                        </p>
+                                        </div>
+                                        <div class="mb-6">
+                                            <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+                                                <span class="text-yellow-400 mr-2"><i class="fas fa-th-large"></i></span> 
+                                                3. CSS Flexbox — Икемді орналастыру жүйесі
+                                                </h4>
+                                                <p class="text-gray-300 leading-relaxed text-sm mb-3">
+                                                    <span class="text-yellow-400 font-semibold">CSS Flexbox</span> — элементтерді бір қатарға немесе бағанға оңай орналастыруға мүмкіндік беретін өте ыңғайлы құрал. 
+                                                    Ол бұрынғы күрделі позициялау тәсілдерінің орнын басып, қазіргі заманғы жауапты (responsive) дизайн жасауды әлдеқайда жеңілдетеді.
+                                                    </p>
+                                                    <p class="text-gray-300 leading-relaxed text-sm">
+                                                        Flexbox арқылы элементтердің арақашықтығын автоматты түрде реттеуге, оларды орталауға, тең бөлуге және экранға қарай икемдеуге болады. 
+                                                        Бұл әсіресе мобильді құрылғыларға арналған интерфейстерді жасау кезінде өте тиімді.
+                                                        </p>
+                                                        </div>
+                                                        <div class="bg-slate-800/60 border border-slate-700 rounded-lg p-4 mt-6">
+                                                            <p class="text-sm text-gray-300 leading-relaxed">
+                                                                <span class="font-bold text-green-400">📌 Түйін:</span> Қазіргі уақытта Flexbox веб-әзірлеуде ең жиі қолданылатын орналасу жүйелерінің бірі болып табылады және ол <span class="text-purple-400 font-semibold">CSS Grid</span>-пен бірге заманауи интерфейс жасаудың негізгі құралдарына жатады.
+                                                                </p>
+                                                                </div>
+                                                                `,
+                codeExample: `<!-- HTML мысалы -->\n<div class="flex-container">\n  <div>Бірінші блок</div>\n  <div>Екінші блок</div>\n</div>\n\n/* CSS мысалы */\n.flex-container {\n  display: flex;\n  justify-content: space-between;\n}`
+            },
+            {
+                id: 'cyber-security',
+                title: 'Киберқауіпсіздік',
+                desc: 'Бұл компьютерлерді, желілерді, бағдарламаларды және деректерді интернеттегі қауіп-қатерлерден қорғауға бағытталған сала.',
+                icon: 'fas fa-user-secret text-purple-400',
+                difficulty: 'Жоғары',
+                lessonTitle: '1-сабақ: Киберқауіпсіздік және интернеттегі қауіптер',
+                explanation: `
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-red-400 mr-2"><i class="fas fa-shield-alt"></i></span> 
+            1. Киберқауіпсіздік дегеніміз не?
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            <span class="text-red-400 font-semibold">Киберқауіпсіздік (cybersecurity)</span> — бұл компьютерлерді, желілерді, бағдарламаларды және деректерді интернеттегі қауіп-қатерлерден қорғауға бағытталған сала. 
+            Қазіргі цифрлық заманда ақпараттың <span class="text-red-300 font-medium">құпиялылығын (Confidentiality), тұтастығын (Integrity) және қолжетімділігін (Availability)</span> қамтамасыз ету үшін өте маңызды рөл атқарады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-orange-400 mr-2"><i class="fas fa-exclamation-triangle"></i></span> 
+            2. Кибершабуылдардың кең тараған түрлері
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Киберқауіпсіздік тек техникалық мәселе емес, ол пайдаланушылардың өз мінез-құлқына да байланысты (әлсіз пароль, күмәнді сілтемелер). Ең жиі кездесетін қауіптер:
+        </p>
+        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+            <li>
+                <strong class="text-orange-400">Фишинг (Phishing):</strong> Алаяқтардың жалған сайттар немесе хаттар арқылы қолданушының құпия ақпаратын (логин, пароль, банк деректері) ұрлау әдісі.
+            </li>
+            <li>
+                <strong class="text-orange-400">Зиянды бағдарламалар (Malware):</strong> Компьютерге еніп, файлдарды бұзатын, ақпаратты ұрлайтын вирустар, трояндар және шпиондық бағдарламалар.
+            </li>
+        </ul>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-green-400 mr-2"><i class="fas fa-user-shield"></i></span> 
+            3. Пароль қауіпсіздігі және Көп факторлы аутентификация (2FA)
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Күшті парольдер әдетте ұзын, әртүрлі символдардан (әріптер, сандар, арнайы белгілер) тұрады. Бір парольді бірнеше жерде қолдану өте қауіпті.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            <span class="text-green-400 font-semibold">Көп факторлы аутентификация (2FA)</span> — қауіпсіздікті арттыратын қосымша әдіс. Бұл жүйеде қолданушы тек парольмен ғана емес, қосымша код немесе телефон арқылы растау (SMS, Authenticator) арқылы кіреді.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-blue-400 mr-2"><i class="fas fa-network-wired"></i></span> 
+            4. Ұйымдарды қорғау: Шифрлау және Брандмауэр
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Компаниялар мен үлкен ұйымдар желілік қауіпсіздік үшін арнайы қорғаныс технологияларын пайдаланады:
+        </p>
+        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-2">
+            <li>
+                <strong class="text-blue-400">Шифрлау (Encryption):</strong> Ақпаратты арнайы кодқа айналдыру процесі. Бұл әдіс арқылы деректерді тек рұқсаты бар (кілті бар) адамдар ғана оқи алады.
+            </li>
+            <li>
+                <strong class="text-blue-400">Брандмауэр (Firewall):</strong> Күмәнді трафикті бұғаттап, ішкі желіні сыртқы қауіпті шабуылдардан қорғайтын сүзгі жүйесі.
+            </li>
+        </ul>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-purple-400 mr-2"><i class="fas fa-microchip"></i></span> 
+            5. Жасанды интеллект және Үнемі даму
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Қазіргі таңда <span class="text-purple-400 font-semibold">Жасанды интеллект (AI)</span> киберқауіпсіздікте кеңінен қолданыла бастады. Ол күмәнді әрекеттерді автоматты түрде анықтап, шабуылдарды ерте кезеңде тоқтатуға көмектеседі. Бірақ хакерлер де үнемі жаңа әдістер ойлап табатындықтан, бұл сала тоқтаусыз дамып отырады.
+        </p>
+    </div>
+
+    <div class="bg-slate-800/60 border border-slate-700 rounded-lg p-4 mt-6">
+        <p class="text-sm text-gray-300 leading-relaxed">
+            <span class="font-bold text-cyan-400">🌐 Түйін:</span> Киберқауіпсіздік — цифрлық әлемдегі ең маңызды бағыттардың бірі. Ол жеке пайдаланушыларды да, үлкен ұйымдарды да ақпараттық қауіптерден қорғайды. Интернетті қауіпсіз пайдалану үшін әр адам негізгі қауіпсіздік ережелерін сақтап, өз деректеріне жауапкершілікпен қарауы қажет.
+        </p>
+    </div>
+`,
+                codeExample: `<!-- HTML мысалы: Киберқауіпсіздік ақпараттық блок -->
+<div class="security-container">
+  <div class="card">
+    <h2>🔒 Киберқауіпсіздік</h2>
+    <p>Құпия деректерді қорғау үшін күшті пароль қолданыңыз.</p>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ Фишингтен сақтану</h2>
+    <p>Белгісіз сілтемелерді ашпаңыз және күмәнді хаттарға жауап бермеңіз.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ Қорғаныс</h2>
+    <p>Антивирус пен екі факторлы аутентификацияны қолданыңыз.</p>
+  </div>
+</div>
+
+<!-- CSS мысалы -->
+<style>
+.security-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  flex: 1;
+  background-color: #f4f6f8;
+  border-left: 5px solid #2c7be5;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  color: #1a1a1a;
+}
+</style>`
+            },
+
+            {
+                id: 'js-inter',
+                title: 'JavaScript (Орта деңгей)',
+                desc: 'Веб-сайттарға жан бітіру, интерактивтілік және DOM-мен жұмыс істеу.',
+                icon: 'fab fa-js text-yellow-400',
+                difficulty: 'Орташа',
+                lessonTitle: '1-сабақ: Оқиғаларды бақылау (Event Listeners)',
+                explanation: `
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-yellow-400 mr-2"><i class="fab fa-js-square"></i></span> 
+            1. JavaScript — Вебтің тірі моторы
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            <span class="text-yellow-400 font-semibold">JavaScript</span> — веб-әзірлеудегі негізгі бағдарламалау тілдерінің бірі. Ол HTML және CSS-пен бірге жұмыс істеп, веб-беттерге функционалдық мүмкіндік қосады. HTML құрылымды жасайды, CSS дизайнды безендіреді, ал JavaScript сайтты “тірілтеді”, яғни интерактивті етеді. 
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Алғашында тек браузер ішінде жұмыс істеуге арналған болса, қазіргі уақытта <span class="text-yellow-300 font-medium">Node.js</span> платформасының арқасында серверлік бағдарламалау үшін де кеңінен қолданылады. Бұл оны толыққанды <span class="text-yellow-400 font-semibold">Full Stack</span> тіліне айналдырды.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-blue-400 mr-2"><i class="fas fa-mouse-pointer"></i></span> 
+            2. Оқиғаларды (Events) бақылау
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            JavaScript арқылы қолданушының батырманы басуы, мәтін енгізуі, парақшаны айналдыруы сияқты кез келген әрекетін <span class="text-blue-400 font-semibold">(event)</span> бақылауға болады және сол әрекетке сәйкес арнайы функцияны іске қосуға мүмкіндік бар. Мысалы, батырма басылған кезде хабарлама шығару, форма тексеру немесе мәзірді ашу сияқты интерактивті әрекеттер JavaScript көмегімен жүзеге асырылады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-green-400 mr-2"><i class="fas fa-sitemap"></i></span> 
+            3. DOM (Document Object Model) құрылымы
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            JavaScript-тің маңызды ерекшеліктерінің бірі — <span class="text-green-400 font-semibold">DOM құрылымымен</span> жұмыс істеу мүмкіндігі. DOM арқылы веб-беттегі кез келген элементті өзгертуге болады: мәтінді ауыстыру, суретті жаңарту, стиль өзгерту немесе жаңа элемент қосу. Бұл сайтты динамикалық әрі тікелей браузерде басқаруға жол ашады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-pink-400 mr-2"><i class="fas fa-terminal"></i></span> 
+            4. Бағдарламалау негіздері және Деректер
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            JavaScript-те айнымалылар <span class="text-pink-400 font-semibold">"let"</span> (өзгеретін мәндер) және <span class="text-pink-400 font-semibold">"const"</span> (тұрақтылар) арқылы жарияланады. Ол динамикалық типтелетін тіл болып табылады. Кодты қысқарту үшін заманауи <span class="text-pink-300">arrow function</span> синтаксисі жиі қолданылады.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Қайталанатын әрекеттер үшін <span class="text-pink-300 font-medium">for, while</span> циклдері пайдаланылса, мәліметтерді тиімді топтау және кілт-мән форматында ұйымдастыру үшін <span class="text-pink-400 font-semibold">Массивтер (Arrays) мен Объектілер (Objects)</span> қызмет етеді.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-cyan-400 mr-2"><i class="fas fa-cloud-download-alt"></i></span> 
+            5. Асинхронды бағдарламалау және API
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            <span class="text-cyan-400 font-semibold">Promise, async/await</span> және callback функциялары серверден деректерді күту кезінде сайттың тоқтап (зависать етіп) қалмауына мүмкіндік береді. 
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Бұл мүмкіндік ауа райы, карта немесе сыртқы мәліметтерді сайтқа шығару үшін <span class="text-cyan-300">Fetch API</span> немесе <span class="text-cyan-300">Axios</span> кітапханасы арқылы сервермен байланыс орнатқанда өте маңызды рөл атқарады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-purple-400 mr-2"><i class="fas fa-cubes"></i></span> 
+            6. Қазіргі заманғы экожүйе
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Қазіргі веб-әзірлеуде JavaScript негізінде көптеген танымал фреймворктар мен кітапханалар жасалған:
+        </p>
+        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1 mb-3">
+            <li><strong class="text-purple-400">React:</strong> Интерфейсті модульді әрі жылдам құру үшін.</li>
+            <li><strong class="text-purple-400">Vue:</strong> Жеңіл әрі ыңғайлы веб-қосымшалар жасау үшін.</li>
+            <li><strong class="text-purple-400">Angular:</strong> Күрделі әрі ірі корпоративтік жобалар әзірлеу үшін.</li>
+            <li><strong class="text-purple-400">React Native & Electron:</strong> Мобильді қосымшалар мен Desktop бағдарламалар жасау үшін.</li>
+        </ul>
+    </div>
+
+    <div class="bg-slate-800/60 border border-slate-700 rounded-lg p-4 mt-6">
+        <p class="text-sm text-gray-300 leading-relaxed">
+            <span class="font-bold text-green-400">📌 Түйін:</span> JavaScript — заманауи веб-әзірлеудің ең маңызды технологияларының бірі. Ол веб-беттерді интерактивті, динамикалық, анимациялармен көркемделген және қолданушыға барынша ыңғайлы етеді. Қарапайым синтаксисі мен орасан зор мүмкіндіктері оны әлемдегі ең танымал бағдарламалау тілі ретінде ұстап тұр.
+        </p>
+    </div>
+`,
+                codeExample: `// Батырманы тауып алу\nconst btn = document.querySelector('#myBtn');\n\n// Оған басу (click) оқиғасын тіркеу\nbtn.addEventListener('click', () => {\n    alert('Сіз батырманы бастыңыз! 🎉');\n});`
+            },
+            {
+                id: 'python-base',
+                title: 'Python (Бастауыш)',
+                desc: 'Бағдарламалаудың логикасын түсіну, айнымалылар және циклдер.',
+                icon: 'fab fa-python text-blue-400',
+                difficulty: 'Жеңіл',
+                lessonTitle: '1-сабақ: Шартты операторлар және Тізімдер',
+                explanation: `
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-blue-400 mr-2"><i class="fab fa-python"></i></span> 
+            1. Python тіліне кіріспе
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            <span class="text-blue-400 font-semibold">Python</span> — жоғары деңгейлі, интерпретацияланатын және әмбебап бағдарламалау тілі. Ол 1991 жылы Гвидо ван Россум тарапынан жасалған. Python синтаксисі адамның табиғи тіліне жақын болғандықтан, кодты жазу да, оқу да ыңғайлы.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Басқа бағдарламалау тілдерімен салыстырғанда Python-да артық символдар аз қолданылады, бұл бағдарламаның құрылымын жеңіл әрі түсінікті етеді. Сонымен қатар Python ашық кодты (<span class="text-blue-300 font-medium">Open Source</span>) тіл болып табылады, сондықтан оны кез келген адам тегін пайдаланып, дамыта алады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-yellow-400 mr-2"><i class="fas fa-code-branch"></i></span> 
+            2. Шартты операторлар (if-elif-else)
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Python бағдарламалау тілінде шарттар <span class="text-yellow-400 font-semibold">“if-elif-else”</span> құрылымы арқылы тексеріледі, яғни бағдарлама белгілі бір жағдайға байланысты әртүрлі әрекет орындай алады. Егер шарт ақиқат болса, кодтың белгілі бір бөлігі орындалады, ал жалған болған жағдайда басқа әрекет іске асады. Бұл синтаксис өте қарапайым әрі оқуға жеңіл болғандықтан, Python жаңадан бағдарламалауды үйренушілер үшін ең қолайлы тілдердің бірі саналады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-pink-400 mr-2"><i class="fas fa-cubes"></i></span> 
+            3. Объектіге бағытталған және Функционалды бағдарламалау
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Python-да <span class="text-pink-400 font-semibold">объектіге бағытталған бағдарламалау (OOP)</span> толық қолдау табады. Яғни класстар мен объектілер арқылы күрделі бағдарламаларды құрылымды түрде жасауға болады. Мұндай тәсіл кодты қайта пайдалануға, жобаларды оңай кеңейтуге және бағдарламаның тұрақтылығын арттыруға мүмкіндік береді.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Сонымен қатар Python функционалды бағдарламалау элементтерін де қолдайды, мысалы <span class="text-pink-300">lambda</span> функциялары, <span class="text-pink-300">map(), filter()</span> және <span class="text-pink-300">reduce()</span> сияқты құралдар кеңінен қолданылады.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-green-400 mr-2"><i class="fas fa-database"></i></span> 
+            4. Деректер құрылымдары және Файлдармен жұмыс
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Python-да деректер құрылымдары өте ыңғайлы ұйымдастырылған. <span class="text-green-400 font-semibold">List, Tuple, Set</span> және <span class="text-green-400 font-semibold">Dictionary</span> сияқты құрылымдар арқылы мәліметтерді тиімді сақтауға және өңдеуге болады. Әсіресе Dictionary құрылымы кілт-мән принципімен жұмыс істігендіктен маңызды рөл атқарады.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Бағдарлама мәтіндік файлдарды оқи алады, жаңа файлдар жасай алады немесе мәліметтерді сақтай алады. Сонымен қатар Python <span class="text-green-300">CSV, JSON</span> және <span class="text-green-300">XML</span> форматтарымен де оңай жұмыс істейді.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-purple-400 mr-2"><i class="fas fa-brain"></i></span> 
+            5. Ауқымды кітапханалар экожүйесі
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Python-ның ең үлкен артықшылықтарының бірі — оның ауқымды кітапханалар экожүйесі:
+        </p>
+        <ul class="list-disc pl-5 text-gray-300 text-sm space-y-1 mb-3">
+            <li><strong class="text-purple-400">NumPy & Pandas:</strong> Математикалық есептеулер мен деректерді талдау (Data Science).</li>
+            <li><strong class="text-purple-400">Matplotlib & Seaborn:</strong> Графиктер мен диаграммалар салу (Визуализация).</li>
+            <li><strong class="text-purple-400">TensorFlow & PyTorch:</strong> Жасанды интеллект және машиналық оқыту.</li>
+            <li><strong class="text-purple-400">Django & Flask:</strong> Веб-әзірлеу және серверлік (Backend) логика, REST API жасау (FastAPI).</li>
+        </ul>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-cyan-400 mr-2"><i class="fas fa-laptop-code"></i></span> 
+            6. Автоматтандыру, Киберқауіпсіздік және Кроссплатформалылық
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Автоматтандыру саласында Python қайталанатын әрекеттерді автоматты орындауға көмектеседі (файлдарды сұрыптау, хат жіберу, парсинг). Киберқауіпсіздік саласында болса желілік трафикті талдау, осалдықтарды тексеру және қауіпсіздік скрипттерін жасау үшін қолданылады.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Пакеттер жүйесі жақсы дамығандықтан, үлкен жобаларды ұйымдастыру оңай. Сондай-ақ, оның <span class="text-cyan-400 font-semibold">кроссплатформалығы</span> арқасында бір жазылған код <span class="text-cyan-300">Windows, Linux және macOS</span> жүйелерінде бірдей жұмыс істей береді.
+        </p>
+    </div>
+
+    <div class="bg-slate-800/60 border border-slate-700 rounded-lg p-4 mt-6">
+        <p class="text-sm text-gray-300 leading-relaxed">
+            <span class="font-bold text-green-400">📌 Қорытынды:</span> Python — қарапайымдылығы, икемділігі және мүмкіндіктерінің кеңдігі арқасында әлемдегі ең танымал бағдарламалау тілдерінің бірі. Ол қазіргі таңда білім беру саласында, университеттер мен онлайн платформаларда бағдарламалау негіздерін үйретуде бірінші таңдау болып табылады және қазіргі IT индустриясының маңызды технологияларының қатарына жатады.
+        </p>
+    </div>
+`,
+                codeExample: `# Айнымалы құру\nжас = 18\n\n# Шартты тексеру\nif жас >= 18:\n    print("Сіз курсты бастай аласыз!")\nelse:\n    print("Сәл өсу керек! 😊")`
+            },
+            {
+                id: 'web-dev',
+                title: 'Web Development (Толық курс)',
+                desc: 'Full-stack бағыты: Фронтендтен бастап бэкенд негеіздеріне дойін.',
+                icon: 'fas fa-layer-group text-purple-400',
+                difficulty: 'Жоғары',
+                lessonTitle: '1-сабақ: Клиент-Сервер архитектурасы',
+                explanation: `
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-blue-400 mr-2"><i class="fas fa-exchange-alt"></i></span> 
+            1. Фронтенд және Сервер арасындағы сұраныс (Request)
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            <span class="text-blue-400 font-semibold">Фронтенд (клиент бөлігі)</span> пайдаланушы әрекеттері негізінде серверге сұраныс (Request) жібереді, мысалы форма толтыру, батырма басу немесе белгілі бір ақпаратты сұрату кезінде. 
+            Бұл сұраныстар көбінесе <span class="text-blue-300">HTTP немесе HTTPS</span> протоколдары арқылы жүзеге асырылады және серверге қандай әрекет орындалуы керектігін хабарлайды.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-green-400 mr-2"><i class="fas fa-server"></i></span> 
+            2. Серверді өңдеу және Жауап қайтару (Response)
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Сервер бұл сұранысты қабылдап, оны өңдейді: қажет болған жағдайда деректер қорымен байланысып ақпаратты алады, сақтайды, жаңартады немесе өшіреді. 
+            Мысалы, қолданушы тіркелу формасын толтырғанда сервер мәліметтерді тексеріп, деректер қорына енгізеді.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Егер сұраныс дұрыс орындалса, сервер клиентке <span class="text-green-400 font-semibold">жауап (Response)</span> қайтарады. Бұл жауап HTML беті, <span class="text-green-300">JSON форматы</span> немесе белгілі бір хабарлама түрінде болуы мүмкін.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-yellow-400 mr-2"><i class="fas fa-bolt"></i></span> 
+            3. Интерфейсте көрсету және Асинхронды байланыс
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm mb-3">
+            Фронтенд алынған жауапты өңдеп, нәтижені пайдаланушы интерфейсінде көрсетеді. Мысалы, интернет-дүкенде қолданушы тауарды таңдағанда сервер бағасын, сипаттамасын және суреттерін жібереді, ал фронтенд оларды экранға әдемі түрде шығарады. Осылайша қолданушы сервермен тікелей емес, фронтенд интерфейсі арқылы байланысады.
+        </p>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Қазіргі заманғы веб-қосымшаларда бұл байланыс <span class="text-yellow-400 font-semibold">асинхронды түрде</span> де жүзеге асады. Яғни веб-бет толық жаңартылмай-ақ, тек қажетті бөлігі ғана өзгертіледі. Мұндай тәсіл <span class="text-yellow-300 font-medium">AJAX, Fetch API немесе WebSocket</span> технологиядары арқылы іске асырылады және сайттың жұмысын жылдамырақ әрі ыңғайлы етеді.
+        </p>
+    </div>
+
+    <div class="mb-6">
+        <h4 class="text-xl font-bold text-white mb-2 flex items-center">
+            <span class="text-red-400 mr-2"><i class="fas fa-shield-alt"></i></span> 
+            4. Серверлік қауіпсіздік
+        </h4>
+        <p class="text-gray-300 leading-relaxed text-sm">
+            Сонымен қатар, сервер жағында пайдаланушының қауіпсіздігі де қамтамасыз етіледі. Сервер <span class="text-red-400 font-semibold">авторизация, аутентификация</span>, деректерді қорғау және рұқсаттарды тексеру сияқты маңызды міндеттерді орындайды. Бұл жүйе қолданушылардың жеке мәліметтерін қауіпсіз сақтауға мүмкіндік береді.
+        </p>
+    </div>
+
+    <div class="bg-slate-800/60 border border-slate-700 rounded-lg p-4 mt-6">
+        <p class="text-sm text-gray-300 leading-relaxed">
+            <span class="font-bold text-purple-400">🌐 Архитектура негізі:</span> Бұл процесс веб-қосымшалардың негізгі жұмыс істеу механизмі болып табылады. Клиент пен сервер арасындағы үздіксіз байланыс арқылы сайттар мен веб-қызметтер динамикалық түрде жұмыс істейді. Мұндай құрылым <span class="text-purple-400 font-semibold">Client–Server Architecture</span> деп аталады және қазіргі заманғы әлеуметтік желілер, интернет-дүкендер мен банктік жүйелердің барлығы осы принципке негізделген.
+        </p>
+    </div>
+`,
+                codeExample: `// Браузерден API-ге сұраныс жіберу (Fetch)\nfetch('https://api.eduspace.kz/courses')\n  .then(res => res.json())\n  .then(data => console.log('Курстар тізімі:', data));`
+            }
+        ];
+
+        // 2. БЛОГ МАҚАЛАЛАРЫНЫҢ ТОЛЫҚ ДЕРЕКТЕРІ
+        
+        const blogArticles = [
+            {
+                id: 'start-it',
+                tag: 'Нұсқаулық',
+                tagClass: 'bg-indigo-600',
+                gradient: 'from-purple-600 to-indigo-900',
+                icon: 'fas fa-rocket',
+                date: 'Мамыр 25, 2026',
+                title: 'IT-ге жаңадан қалай қадам басамыз?',
+                shortDesc: 'Бағдарламалауды енді бастағандарға арналған нақты жол картасы. Қай тілді таңдау керек және басты қателіктер қандай?',
+                fullContent: `
+                    <p class="text-gray-300 leading-relaxed text-base">Бағдарламалау әлеміне қадам басу — заманауи ең дұрыс шешімдердің бірі. Алайда, жаңадан бастаушылар ақпараттың көптігінен қай бағытты таңдарын білмей адасып жатады. Бұл мақалада біз сізге нақты әрі қысқа жол картасын ұсынамыз.</p>
+                    <p class="text-gray-300 leading-relaxed text-base">
+    Бағдарламалау әлеміне қадам басу — заманауи ең дұрыс шешімдердің бірі. 
+    Қазіргі таңда IT саласы әлемдегі ең жылдам дамып жатқан бағыттардың қатарына кіреді. 
+    Көптеген компаниялар тәжірибелі бағдарламашыларды іздейді және бұл мамандық 
+    қашықтан жұмыс істеуге, жоғары табыс табуға және әлемдік жобалармен жұмыс жасауға мүмкіндік береді.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Алайда, жаңадан бастаушылар ақпараттың көптігінен қай бағытты таңдарын білмей адасып жатады. 
+    Біреулер Frontend дамытуды үйренгісі келеді, енді бірі мобильді қосымшалар жасауды қалайды, 
+    ал кейбіреулер жасанды интеллект немесе киберқауіпсіздікке қызығады. 
+    Интернетте мыңдаған курс пен видео болғандықтан, нақты неден бастау керек екенін түсіну қиын болуы мүмкін.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Ең бастысы — барлығын бірден үйренуге тырыспау. 
+    Алғашқы кезеңде тек бір бағытқа назар аударып, күн сайын тұрақты түрде практика жасау маңызды. 
+    Бағдарламалауда теориядан гөрі тәжірибе әлдеқайда маңызды рөл атқарады. 
+    Кішкентай жобалар жасау арқылы сіз код жазуды тезірек меңгересіз.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Бұл мақалада біз сізге нақты әрі қысқа жол картасын ұсынамыз: 
+    қандай бағдарламалау тілінен бастау керек, қандай технологияларды үйрену маңызды, 
+    тәжірибені қалай жинау керек және жаңадан бастаушылар жиі жіберетін қателіктерден қалай сақтануға болатынын қарастырамыз.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-6">1. Бағытты анықтау</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">Ең алдымен өзіңізге не ұнайтынын түсіну маңызды: сайттардың сыртқы келбеті (Frontend), ішкі логикасы мен сервері (Backend), мобильді қосымшалар (iOS/Android) немесе деректерді талдау (Data Science).</p>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    Ең алдымен өзіңізге не ұнайтынын түсіну маңызды. Бағдарламалау тек код жазу ғана емес, ол әртүрлі бағыттарға бөлінеді. 
+    Сол бағыттардың әрқайсысы өзіне тән қызық әрі болашағы бар салалардан тұрады.
+</p>
+
+<ul class="list-disc pl-6 text-gray-300 space-y-2 mt-4">
+    <li>
+        <span class="text-yellow-400 font-semibold">Frontend</span> — сайттардың сыртқы көрінісі мен қолданушы көретін интерфейсті жасау. 
+        Мұнда дизайн, анимация және интерактивті элементтер маңызды рөл атқарады.
+    </li>
+
+    <li>
+        <span class="text-blue-400 font-semibold">Backend</span> — сайттың ішкі логикасы, сервер, деректер базасы және API жұмысымен айналысады.
+    </li>
+
+    <li>
+        <span class="text-pink-400 font-semibold">Mobile Development</span> — iOS және Android қосымшаларын жасау бағыты.
+    </li>
+
+    <li>
+        <span class="text-green-400 font-semibold">Data Science</span> — үлкен деректерді талдау, статистика және жасанды интеллектпен жұмыс жасау саласы.
+    </li>
+</ul>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Осы бағыттардың ішінен өзіңізге қызықтысын таңдау — болашақта мотивацияны сақтаудың ең маңызды қадамы.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-4">2. Бірінші бағдарламалау тілі</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">Егер веб-сайт жасағыңыз келсе, <span class="text-yellow-400 font-semibold">JavaScript</span>-тен бастаңыз. Ал егер логикаңыз күшті, жасанды интеллект немесе скрипттер жазуға қызықсаңыз, <span class="text-blue-400 font-semibold">Python</span> ең үздік таңдау болады.</p>
+    <p class="text-gray-300 leading-relaxed text-sm">
+    Егер сіз веб-сайт жасағыңыз келсе, ең дұрыс бастау нүктесі — <span class="text-yellow-400 font-semibold">JavaScript</span>. 
+    Бұл тіл веб-браузерде тікелей жұмыс істейді және сайттарға интерактивтілік қосуға мүмкіндік береді. 
+    JavaScript арқылы сіз батырмалар, формалар, анимациялар және толыққанды веб-қосымшалар жасай аласыз.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Ал егер сіздің логикаңыз мықты болып, есептер шешу, алгоритмдер құру немесе деректермен жұмыс істеу қызық болса, 
+    онда <span class="text-blue-400 font-semibold">Python</span> ең дұрыс таңдау болады. 
+    Python — қарапайым синтаксисі бар, бірақ өте қуатты тіл. Ол жасанды интеллект, деректер талдау, автоматтандыру 
+    және скрипттер жазу сияқты көптеген салаларда кең қолданылады.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Ең бастысы — тіл таңдаудан бұрын өз мақсатыңызды нақты анықтау. 
+    Бір бағытты таңдағаннан кейін, сол жолда тұрақты түрде практика жасау сізді тез дамытады.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-4">3. Басты қателіктер</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">Ең үлкен қателік — теорияны шексіз оқи беру. Күнделікті 20 минут теория оқысаңыз, кем дегенде 40 минут код жазып практика жасаңыз. Тек практика ғана сізді маман етеді.</p>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    Ең үлкен қателік — тек теорияны шексіз оқи беру. Көп адамдар “бәрін толық түсінбейінше бастамаймын” деп ойлап, ұзақ уақыт бойы практикасыз қалып қояды. 
+    Бірақ бағдарламалауда ең маңыздысы — <span class="text-red-400 font-semibold">әрекет жасау</span>.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Күнделікті аз болса да тұрақты оқу әлдеқайда тиімді. Мысалы, күніне 20 минут теория оқып, кем дегенде 40–60 минут код жазуға арнаңыз. 
+    Бұл әдіс сіздің миыңызды тез үйретеді және алған білімді бірден бекітеді.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Практика барысында қателіктер жасау — қалыпты жағдай. Керісінше, қате арқылы үйрену — ең мықты оқу тәсілі. 
+    Кішкентай жобалар жасаңыз, мысалы: калькулятор, To-Do list немесе қарапайым сайт. 
+    Уақыт өте келе сіз өзіңіз байқамай-ақ мықты бағдарламашыға айналасыз.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Тек теорияға сеніп қалмаңыз — <span class="text-green-400 font-semibold">нағыз прогресс практикадан басталады</span>.
+</p>
+                `
+            },
+            {
+                id: 'js-es6',
+                tag: 'JS кеңестері',
+                tagClass: 'bg-blue-600',
+                gradient: 'from-blue-600 to-cyan-900',
+                icon: 'fab fa-js',
+                date: 'Мамыр 20, 2026',
+                title: 'JavaScript ES6+ Керемет мүмкіндіктері',
+                shortDesc: 'Кодыңызды таза әрі заманауи етуге көмектесетін Arrow functions, Destructuring және Spread операторлары туралы қысқаша.',
+                fullContent: `
+                    <p class="text-gray-300 leading-relaxed text-base">ECMAScript 2015 (ES6) шыққалы бері JavaScript коды айтарлықтай өзгерді және жеңілдеді. Заманауи әзірлеушілер ескі стильде код жазбайды. Ең танымал үш мүмкіндікті қарастырайық:</p>
+                    <p class="text-gray-300 leading-relaxed text-base">
+    ECMAScript 2015 (ES6) шыққалы бері JavaScript коды айтарлықтай өзгерді және жеңілдеді. 
+    Заманауи әзірлеушілер ескі стильде код жазбайды, себебі ES6+ синтаксисі кодты қысқа, оқуға жеңіл және түсінікті етеді.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    ES6-ның басты артықшылығы — кодтың құрылымын жақсарту және өнімділікті арттыру. 
+    Бұрынғы күрделі жазылымдардың орнына енді қарапайым әрі қуатты мүмкіндіктер келді. 
+    Ең танымал үш мүмкіндікті қарастырайық:
+</p>
+
+<ul class="list-disc pl-6 text-gray-300 space-y-2 mt-4">
+    <li>
+        <span class="text-yellow-400 font-semibold">Arrow Functions</span> — функцияларды қысқа әрі түсінікті жазуға мүмкіндік береді.
+    </li>
+    <li>
+        <span class="text-blue-400 font-semibold">Destructuring</span> — объект немесе массив ішіндегі мәндерді тез бөліп алуға арналған синтаксис.
+    </li>
+    <li>
+        <span class="text-green-400 font-semibold">Spread Operator</span> — массивтер мен объектілерді көшіру немесе біріктіру үшін қолданылады.
+    </li>
+</ul>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Осы мүмкіндіктерді дұрыс қолдану арқылы сіздің кодыңыз әлдеқайда таза, заманауи және кәсіби көрінеді.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-6">1. Жебелі функциялар (Arrow Functions)</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    Ескі <code class="text-yellow-300">function()</code> синтаксисінің орнына JavaScript-та 
+    <span class="text-blue-400 font-semibold">Arrow Function</span> енгізілді. Бұл жазу стилі кодты әлдеқайда қысқа, түсінікті және оқуға жеңіл етеді.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Мысалы, екі санды қосатын қарапайым функцияны бұрын былай жазатынбыз:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-gray-300 my-3">
+    function qos(a, b) {<br>
+    &nbsp;&nbsp;return a + b;<br>
+    }
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Ал ES6-дан кейін оны қысқа түрде былай жазуға болады:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-emerald-400 my-3">
+    const qos = (a, b) => a + b;
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Мұндағы <code class="text-yellow-300">=&gt;</code> белгісі функцияны қысқаша жазу тәсілі болып табылады. 
+    Егер функция тек бір ғана мән қайтаратын болса, <code class="text-yellow-300">return</code> сөзін жазудың да қажеті жоқ.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Arrow function-дар көбінесе <span class="text-green-400 font-semibold">қысқа логика</span> және 
+    callback функциялар үшін кеңінен қолданылады. Бұл тәсіл кодты таза әрі заманауи етеді.
+</p>
+                    <p class="text-gray-300 leading-relaxed text-sm">Ескі <code>function()</code> сөзінің орнына қысқа әрі түсінікті жебелі синтаксис келді:</p>
+                    <div class="bg-black/40 p-4 rounded-xl border border-white/5 font-mono text-xs text-emerald-400 my-2">const qos = (a, b) => a + b;</div>
+
+                    <h4 class="text-xl font-bold text-white mt-4">2. Деструктуризация (Destructuring)</h4>
+
+                    <p class="text-gray-300 leading-relaxed text-sm">Объект ішінен мәндерді тез бөліп алу тәсілі:</p>
+                    <div class="bg-black/40 p-4 rounded-xl border border-white/5 font-mono text-xs text-emerald-400 my-2">const user = { name: "Әли", age: 21 };<br>const { name, age } = user;</div>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    JavaScript-та объект ішіндегі мәндерді тез әрі ыңғайлы бөліп алудың тәсілі — 
+    <span class="text-blue-400 font-semibold">Destructuring</span> деп аталады. 
+    Бұл әдіс кодты қысқартып қана қоймай, оны оқуға да жеңіл етеді.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Мысалы, бізде мынадай объект бар:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-gray-300 my-3">
+    const user = { name: "Әли", age: 21 };
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Ескі тәсілмен мәндерді былай алатын едік:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-gray-300 my-3">
+    const name = user.name;<br>
+    const age = user.age;
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Ал destructuring арқылы оны бір жолмен қысқа түрде жазуға болады:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-emerald-400 my-3">
+    const { name, age } = user;
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Мұндағы <code class="text-yellow-300">{ name, age }</code> — объект ішіндегі кілттермен бірдей атаудағы мәндерді автоматты түрде бөліп алады. 
+    Бұл тәсіл әсіресе үлкен объектілермен жұмыс істегенде өте пайдалы.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Destructuring — заманауи JavaScript-тің ең жиі қолданылатын және маңызды мүмкіндіктерінің бірі.
+</p>
+                `
+            },
+            {
+                id: 'cyber-security',       
+                tag: 'Қауіпсіздік',
+                tagClass: 'bg-emerald-600',
+                gradient: 'from-emerald-600 to-teal-900',
+                icon: 'fas fa-shield-halved',
+                date: 'Мамыр 15, 2026',
+                title: 'Веб-қосымшалар қауіпсіздігінің негіздері',
+                shortDesc: 'Әзірлеушілер білуі тиіс басты киберқауіпсіздік ережелері: Тұтынушы деректерін қалай қорғаймыз?',
+                fullContent: `
+                    <p class="text-gray-300 leading-relaxed text-base">Веб-сайт жасау тек дизайн мен логикадан тұрмайды. Егер сіз қолданушы деректерін қорғай алмасаңыз, жобаңыз ешкімге керек болмай қалуы мүмкін. Киберқауіпсіздіктің 3 алтын ережесі:</p>
+                    <p class="text-gray-300 leading-relaxed text-base">
+    Веб-сайт жасау тек дизайн мен логикадан тұрмайды. 
+    Кез келген заманауи веб-қосымшада ең маңызды нәрселердің бірі — 
+    <span class="text-emerald-400 font-semibold">киберқауіпсіздік</span>.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Егер сіз қолданушы деректерін дұрыс қорғай алмасаңыз, 
+    тіпті ең әдемі және функционалды жобаңыздың өзі сенімсіз болып көрінеді 
+    және пайдаланушылар оны қолданбай қоюы мүмкін.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Сондықтан әрбір әзірлеуші киберқауіпсіздіктің негізгі қағидаларын білуі қажет. 
+    Төменде киберқауіпсіздіктің 3 алтын ережесі берілген:
+</p>
+
+<ul class="list-disc pl-6 text-gray-300 space-y-2 mt-4">
+    <li>
+        <span class="text-yellow-400 font-semibold">1. Деректерді қорғау</span> — қолданушының құпия мәліметтері (пароль, email) ешқашан ашық түрде сақталмауы керек.
+    </li>
+
+    <li>
+        <span class="text-blue-400 font-semibold">2. Қауіпсіз байланыс</span> — сайт пен сервер арасындағы барлық ақпарат HTTPS арқылы шифрлануы тиіс.
+    </li>
+
+    <li>
+        <span class="text-red-400 font-semibold">3. Енгізілген мәліметтерді тексеру</span> — пайдаланушы енгізген деректерді міндетті түрде фильтрациялау және тексеру қажет.
+    </li>
+</ul>
+
+<p class="text-gray-300 leading-relaxed text-base mt-4">
+    Осы ережелерді сақтау арқылы сіз өз жобаңыздың қауіпсіздігін айтарлықтай арттырасыз 
+    және пайдаланушылардың сенімін жоғалтпайсыз.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-6">1. Деректерді ешқашан ашық сақтамаңыз</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">Қолданушы тіркелген кезде оның құпия сөзін (password) деректер базасына сол қалпында жазбаңыз. Оны Bcrypt сияқты алгоритмдермен хэштеу (hash) міндетті.</p>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    Қолданушы тіркелген кезде оның құпия сөзін (password) деректер базасына 
+    ешқашан сол қалпында сақтауға болмайды. Бұл — веб-қосымшалардағы ең маңызды қауіпсіздік ережелерінің бірі.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Егер база бұзылып кетсе, ашық түрде сақталған парольдер бірден қолды болып, 
+    пайдаланушылардың аккаунттары қауіпке ұшырайды. Сондықтан парольдерді міндетті түрде қорғау керек.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Бұл үшін арнайы <span class="text-emerald-400 font-semibold">хэштеу алгоритмдері</span> қолданылады. 
+    Ең танымал және қауіпсіз әдістердің бірі — <span class="text-yellow-400 font-semibold">Bcrypt</span>.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Хэштеу дегеніміз — парольді кері қайтаруға болмайтын арнайы кодқа айналдыру процесі. 
+    Яғни, нақты пароль емес, оның қорғалған түрі ғана деректер базасында сақталады.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Мысалы, қолданушы "123456" деген пароль енгізсе, базаға былай сақталмайды:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-gray-300 my-3">
+    123456 ❌ (қате тәсіл)
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Оның орнына Bcrypt арқылы өңделген күрделі хэш сақталады:
+</p>
+
+<div class="bg-black/40 p-3 rounded-xl border border-white/10 font-mono text-xs text-emerald-400 my-3">
+    $2b$10$N9qo8uLOickgx2ZMRZoMye...
+</div>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Бұл хэшті қайтадан бастапқы парольге айналдыру мүмкін емес, 
+    сондықтан ол деректерді қорғаудың ең сенімді әдістерінің бірі болып саналады.
+</p>
+                    <h4 class="text-xl font-bold text-white mt-4">2. HTTPS протоколы</h4>
+                    <p class="text-gray-300 leading-relaxed text-sm">Браузер мен сервер арасындағы ақпарат алмасу шифрланған HTTPS протоколы арқылы өтуі тиіс. SSL сертификаты жоқ сайттарға қазіргі браузерлер сенімсіздік танытады.</p>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+    Браузер мен сервер арасындағы ақпарат алмасу міндетті түрде 
+    <span class="text-emerald-400 font-semibold">HTTPS протоколы</span> арқылы шифрланған түрде өтуі тиіс. 
+    Бұл — веб-қосымшалардың қауіпсіздігін қамтамасыз ететін негізгі стандарттардың бірі.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    HTTPS — бұл HTTP протоколының қауіпсіз нұсқасы. Ол деректерді шифрлау арқылы 
+    үшінші тұлғалардың (хакерлердің) ақпаратты оқып қоюына жол бермейді. 
+    Яғни, қолданушы мен сервер арасындағы байланыс қорғалған арна арқылы жүзеге асады.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Бұл шифрлау <span class="text-yellow-400 font-semibold">SSL/TLS сертификаты</span> арқылы іске асады. 
+    Сертификат сайт пен сервер арасындағы байланысты растау және қорғау үшін қолданылады.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Егер сайтта SSL сертификаты болмаса, қазіргі браузерлер оны 
+    <span class="text-red-400 font-semibold">“қауіпсіз емес”</span> деп көрсетеді. 
+    Мұндай ескерту пайдаланушылардың сенімін төмендетіп, сайтқа кіруді азайтады.
+</p>
+
+<p class="text-gray-300 leading-relaxed text-sm mt-4">
+    Сондықтан кез келген веб-жоба үшін HTTPS қолдану — міндетті талап. 
+    Бұл тек қауіпсіздік үшін ғана емес, SEO және кәсіби имидж үшін де өте маңызды.
+</p>
+                `
+            }
+        ];
+
+        const quizData = [
+            {
+                question: "HTML-де ең үлкен тақырып тэгі қандай?",
+                options: ["&lt;heading&gt;", "&lt;h6&gt;", "&lt;h1&gt;", "&lt;head&gt;"],
+                correct: 2
+            },
+            {
+                question: "JavaScript-те өзгермейтін тұрақты айнымалыны қалай жариялаймыз?",
+                options: ["var", "let", "const", "set"],
+                correct: 2
+            },
+            {
+                question: "JavaScript қандай тіл?",
+                options: ["Markup language", "Programming language", "Database", "Styling language"],
+                correct: 1
+            },
+            {
+                question: "CSS деген не?",
+                options: ["Server language", "Styling language", "Database", "Framework"],
+                correct: 1
+            },
+            {
+                question: "HTML құжаты қай тегпен басталады?",
+                options: ["<body>", "<html>", "<head>", "<start>"],
+                correct: 1
+            },
+            {
+                question: "DOM деген не?",
+                options: ["Database", "Document Object Model", "Design Object Map", "Data Output Mode"],
+                correct: 1
+            },
+            {
+                question: "JavaScript-те функция қалай жазылады?",
+                options: ["function myFunc()", "def myFunc()", "func myFunc()", "create myFunc()"],
+                correct: 0
+            },
+            {
+                question: "CSS-та түс қалай беріледі?",
+                options: ["#ffffff немесе rgb()", "only text", "number only", "url()"],
+                correct: 0
+            },
+            {
+                question: "HTML-де сурет қосу тегі қандай?",
+                options: ["<img>", "<image>", "<pic>", "<src>"],
+                correct: 0
+            },
+            {
+                question: "CSS классты қалай таңдаймыз?",
+                options: [".className", "#className", "className()", "<class>"],
+                correct: 0
+            },
+            {
+                question: "HTML не үшін қолданылады?",
+                options: [
+            "Сайттың құрылымын жасау үшін",
+            "Деректер базасын құру үшін",
+            "Сервер жазу үшін",
+            "Ойын жасау үшін"
+            ],
+                correct: 0
+            },
+            {
+                question: "CSS қандай рөл атқарады?",
+                options: [
+            "Сайттың логикасын басқарады",
+            "Сайттың стилін безендіреді",
+            "Дерек сақтайды",
+            "Сервер орнатады"
+            ],
+                correct: 1
+            },
+            {
+                question: "JavaScript қай жерде жұмыс істейді?",
+                options: [
+            "Тек серверде",
+            "Тек браузерде",
+            "Браузерде және серверде",
+            "Тек базада"
+            ],
+                correct: 2
+            },
+            {
+                question: "let пен const айырмашылығы қандай?",
+                options: [
+            "Екеуі бірдей",
+            "let өзгермейді, const өзгереді",
+            "let өзгереді, const өзгермейді",
+            "Екеуі тек мәтін үшін"
+        ],
+        correct: 2
+            },
+            {
+                question: "CSS-те 'display: flex;' не үшін қолданылады?",
+                options: ["Мәтін түсін өзгерту үшін", "Элементтерді икемді орналастыру (сетка) үшін", "Фонға сурет қою үшін", "Анимация жасау үшін"],
+                correct: 1
+            }
+            
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        // SPA НАВИГАЦИЯ ЖҮЙЕСІ
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const targetPage = document.getElementById(pageId);
+            if(targetPage) targetPage.classList.add('active');
+
+            // Навигация сілтемелерінің түсін жаңарту
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-400');
+                link.classList.add('text-gray-300');
+            });
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Мобильдік менюді ашу/жабу
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // КУРСТАРДЫ ШЫҒАРУ
+        function renderCourses() {
+            const popularContainer = document.getElementById('popular-courses-container');
+            const allContainer = document.getElementById('all-courses-container');
+            
+            let htmlContent = '';
+            coursesData.forEach(course => {
+                htmlContent += `
+                    <div class="glass-card p-5 rounded-2xl border border-white/5 flex flex-col justify-between hover:border-indigo-500/40 transition-all duration-300 transform hover:-translate-y-1">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-2xl">
+                                    <i class="${course.icon}"></i>
+                                </div>
+                                <span class="text-xs px-2.5 py-1 rounded-full font-medium ${course.difficulty === 'Жеңіл' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}">${course.difficulty}</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold">${course.title}</h3>
+                                <p class="text-gray-400 text-xs mt-1 leading-relaxed">${course.desc}</p>
+                            </div>
+                        </div>
+                        <div class="pt-5">
+                            <button onclick="viewCourseDetails('${course.id}')" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold transition-colors border border-white/10">Сабақты бастау</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if(popularContainer) popularContainer.innerHTML = htmlContent;
+            if(allContainer) allContainer.innerHTML = htmlContent;
+        }
+
+        function viewCourseDetails(courseId) {
+            navigateTo('courses');
+            const course = coursesData.find(c => c.id === courseId);
+            const detailsArea = document.getElementById('course-details-area');
+            
+            detailsArea.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-white/10 pb-4 gap-4">
+                    <div>
+                        <span class="text-xs text-indigo-400 font-semibold tracking-wider uppercase">Ағымдағы курс сабағы</span>
+                        <h3 class="text-2xl font-bold mt-1">${course.title}</h3>
+                    </div>
+                    <button onclick="document.getElementById('course-details-area').classList.add('hidden')" class="text-gray-400 hover:text-white text-sm"><i class="fas fa-times mr-1"></i> Жабу</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <h4 class="text-xl font-semibold text-indigo-300">${course.lessonTitle}</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed">${course.explanation}</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 pt-2">
+                    <div class="space-y-2">
+                        <label class="text-xs text-gray-400 font-mono">Код мысалы:</label>
+                        <div class="bg-black/40 p-4 rounded-xl border border-white/5 font-mono text-sm text-emerald-400 overflow-x-auto whitespace-pre">${course.codeExample}</div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs text-gray-400 font-mono">💡 Try it yourself (Интерактивті редактор):</label>
+                        <textarea id="live-code-input" class="w-full h-32 bg-slate-950 border border-white/10 rounded-xl p-3 text-sm font-mono text-white focus:outline-none focus:border-indigo-500 resize-none" placeholder="Кодты осында өзгертіп көріңіз...">${course.codeExample}</textarea>
+                        <button onclick="runLiveCode()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-semibold tracking-wide transition-colors">Кодты іске қосу</button>
+                    </div>
+                </div>
+            `;
+            detailsArea.classList.remove('hidden');
+            detailsArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function runLiveCode() {
+            alert("🎉 Керемет! Код өңдеу симуляциясы сәтті орындалды.");
+        }
+
+        // 3. БЛОГТЫ ДИНАМИКАЛЫ ТҮРДЕ ШЫҒАРУ ЖӘНЕ «ТОЛЫҚ ОҚУ» ЛОГИКАСЫ
+        function renderBlog() {
+            const blogListContainer = document.getElementById('blog-list-container');
+            let blogHtml = '';
+
+            blogArticles.forEach(article => {
+                blogHtml += `
+                    <div class="glass-card rounded-2xl overflow-hidden border border-white/5 flex flex-col h-full hover:scale-[1.02] transition-all">
+                        <div class="h-48 bg-gradient-to-br ${article.gradient} flex items-center justify-center relative">
+                            <i class="${article.icon} text-5xl text-white/40"></i>
+                            <span class="absolute top-4 left-4 ${article.tagClass} text-xs px-2.5 py-1 rounded-full font-semibold">${article.tag}</span>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow space-y-3">
+                            <span class="text-xs text-gray-500">${article.date}</span>
+                            <h3 class="text-xl font-bold text-white">${article.title}</h3>
+                            <p class="text-gray-400 text-sm line-clamp-3">${article.shortDesc}</p>
+                            <div class="pt-4 mt-auto">
+                                <button onclick="openFullArticle('${article.id}')" class="text-sm font-semibold text-indigo-400 hover:text-indigo-300 inline-flex items-center space-x-1 group">
+                                    <span>Толық оқу</span> 
+                                    <i class="fas fa-arrow-right text-xs ml-1 transition-transform group-hover:translate-x-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            blogListContainer.innerHTML = blogHtml;
+        }
+
+        // МАҚАЛАНЫ ТОЛЫҚ АШУ ФУНКЦИЯСЫ
+        function openFullArticle(articleId) {
+            const article = blogArticles.find(a => a.id === articleId);
+            const listContainer = document.getElementById('blog-list-container');
+            const singleContainer = document.getElementById('blog-single-container');
+
+            // Тізімді жасырып, толық мәтін терезесін көрсету
+            listContainer.classList.add('hidden');
+            singleContainer.classList.remove('hidden');
+
+            singleContainer.innerHTML = `
+                <button onclick="closeFullArticle()" class="mb-4 text-sm text-gray-400 hover:text-white inline-flex items-center space-x-2">
+                    <i class="fas fa-arrow-left"></i> <span>Тізімге қайту</span>
+                </button>
+                <div class="h-64 rounded-2xl bg-gradient-to-br ${article.gradient} flex items-center justify-center relative">
+                    <i class="${article.icon} text-7xl text-white/20"></i>
+                    <span class="absolute bottom-4 left-4 ${article.tagClass} text-xs px-3 py-1 rounded-full font-semibold">${article.tag}</span>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-xs text-gray-500">${article.date}</span>
+                    <h3 class="text-3xl font-extrabold text-white">${article.title}</h3>
+                </div>
+                <hr class="border-white/10">
+                <div class="space-y-4 text-gray-300">
+                    ${article.fullContent}
+                </div>
+            `;
+            singleContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // МАҚАЛАНЫ ЖАУЫП, ТІЗІМГЕ ҚАЙТУ
+        function closeFullArticle() {
+            document.getElementById('blog-list-container').classList.remove('hidden');
+            document.getElementById('blog-single-container').classList.add('hidden');
+        }
+
+        // QUIZ ЛОГИКАСЫ
+        function loadQuizQuestion() {
+            const quizContainer = document.getElementById('quiz-container');
+            const progress = document.getElementById('quiz-progress');
+            
+            if (currentQuizIndex >= quizData.length) {
+                quizContainer.classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('quiz-score-text').innerText = `Сіз ${quizData.length} сұрақтың ${quizScore}-сіне дұрыс жауап бердіңіз!`;
+                progress.style.width = '100%';
+                return;
+            }
+
+            const progressPercent = (currentQuizIndex / quizData.length) * 100;
+            progress.style.width = `${progressPercent}%`;
+
+            const currentData = quizData[currentQuizIndex];
+            
+            let optionsHtml = '';
+            currentData.options.forEach((option, idx) => {
+                optionsHtml += `
+                    <button onclick="checkQuizAnswer(${idx})" class="w-full text-left p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-indigo-500/40 transition-all flex items-center justify-between group">
+                        <span>${option}</span>
+                        <i class="fas fa-chevron-right text-xs opacity-0 group-hover:opacity-100 text-indigo-400 transition-all"></i>
+                    </button>
+                `;
+            });
+
+            quizContainer.innerHTML = `
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold text-purple-400">Сұрақ: ${currentQuizIndex + 1} / ${quizData.length}</span>
+                    <h3 class="text-xl font-bold text-white">${currentData.question}</h3>
+                </div>
+                <div class="space-y-3 pt-2">
+                    ${optionsHtml}
+                </div>
+            `;
+        }
+
+        function checkQuizAnswer(selectedIndex) {
+            const currentData = quizData[currentQuizIndex];
+            if (selectedIndex === currentData.correct) {
+                quizScore++;
+                alert("Дұрыс! 🎯");
+            } else {
+                alert(`Қате! 😔 Дұрыс жауап: ${currentData.options[currentData.correct]}`);
+            }
+            currentQuizIndex++;
+            loadQuizQuestion();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // AUTH & STORAGE
+        function toggleAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            document.getElementById('auth-message').classList.add('hidden');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.className = "w-1/2 text-blue-400 border-b-2 border-blue-500 pb-2 transition-all";
+                tabRegister.className = "w-1/2 text-gray-400 pb-2 transition-all";
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabLogin.className = "w-1/2 text-gray-400 pb-2 transition-all";
+                tabRegister.className = "w-1/2 text-purple-400 border-b-2 border-purple-500 pb-2 transition-all";
+            }
+        }
+
+        function handleAuth(event, type) {
+            event.preventDefault();
+            const msg = document.getElementById('auth-message');
+            msg.classList.remove('hidden', 'bg-red-500/10', 'text-red-400', 'bg-emerald-500/10', 'text-emerald-400');
+
+            if (type === 'register') {
+                const name = document.getElementById('reg-name').value;
+                const email = document.getElementById('reg-email').value;
+                const userObj = { name, email };
+                localStorage.setItem(email, JSON.stringify(userObj));
+
+                msg.innerText = "Тіркелу сәтті өтті!";
+                msg.classList.add('bg-emerald-500/10', 'text-emerald-400');
+                document.getElementById('register-form').reset();
+                setTimeout(() => toggleAuthTab('login'), 1200);
+            } else {
+                const email = document.getElementById('login-email').value;
+                localStorage.setItem('currentUser', email);
+                msg.innerText = "Жүйеге кірдіңіз!";
+                msg.classList.add('bg-emerald-500/10', 'text-emerald-400');
+                checkUserSession();
+                setTimeout(() => navigateTo('home'), 1000);
+            }
+        }
+
+        function checkUserSession() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userDisp = document.getElementById('user-display');
+            const authBtn = document.getElementById('auth-nav-btn');
+
+            if (currentUser) {
+                userDisp.innerText = currentUser;
+                userDisp.classList.remove('hidden');
+                authBtn.innerText = "Шығу";
+                authBtn.onclick = () => {
+                    localStorage.removeItem('currentUser');
+                    checkUserSession();
+                    navigateTo('home');
+                };
+            } else {
+                userDisp.classList.add('hidden');
+                authBtn.innerText = "Кіру / Тіркелу";
+                authBtn.onclick = () => navigateTo('auth');
+            }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert(`Рахмет! Хабарламаңыз жіберілді.`);
+            document.getElementById('contact-form').reset();
+        }
+
+        // БАСТАПҚЫ ІСКЕ ҚОСУ
+        window.onload = () => {
+            renderCourses();
+            renderBlog();
+            loadQuizQuestion();
+            checkUserSession();
+        };
+    </script>
+</body>
+</html>
+
+```
